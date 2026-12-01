@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Fix a `MissingMethodException` thrown every second by the water-rescue check after the November 2026 Quality of Life update (build U60), which changed the signature of `MinionGroupProber.IsReachable`. The mod is now compiled against the current game assemblies.
+- Log the reason when the Workshop self-updater rejects a downloaded package.
+
 ## 1.0.0
 
 - Publish Friendly Flydos on Steam Workshop with dedicated preview artwork.
