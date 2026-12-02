@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Do not start an automatic water rescue while a Flydo is busy with an errand. Picking a working Flydo up could leave its worker in the `Working` state and trigger the game error `FetchDrone.<x>.state should be idle but instead it's:Working` on its next errand.
+- Log a warning when a Flydo ends up in storage while its worker is not idle, to make future reports easier to diagnose.
+
 ## 1.0.1
 
 - Fix a `MissingMethodException` thrown every second by the water-rescue check after the November 2026 Quality of Life update (build U60), which changed the signature of `MinionGroupProber.IsReachable`. The mod is now compiled against the current game assemblies.

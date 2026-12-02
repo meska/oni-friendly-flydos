@@ -1,5 +1,5 @@
 [h1]Friendly Flydos[/h1]
-[b]Current version: 1.0.1[/b]
+[b]Current version: 1.0.2[/b]
 
 Makes Flydos friendlier to operate while preserving ONI's normal chores, priorities, and drowning behavior.
 

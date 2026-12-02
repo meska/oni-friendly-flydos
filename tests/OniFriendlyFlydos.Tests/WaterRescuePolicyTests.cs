@@ -13,6 +13,16 @@ public sealed class WaterRescuePolicyTests
             isStored: false));
     }
 
+    [Fact]
+    public void RejectsRescueWhileFlydoIsWorking()
+    {
+        Assert.False(WaterRescuePolicy.ShouldRequestRescue(
+            isSubstantialLiquid: true,
+            isDead: false,
+            isStored: false,
+            isWorking: true));
+    }
+
     [Theory]
     [InlineData(false, false, false)]
     [InlineData(true, true, false)]

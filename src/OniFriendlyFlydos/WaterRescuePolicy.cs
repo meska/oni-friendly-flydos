@@ -23,9 +23,12 @@ namespace OniFriendlyFlydos
         internal static bool ShouldRequestRescue(
             bool isSubstantialLiquid,
             bool isDead,
-            bool isStored)
+            bool isStored,
+            bool isWorking = false)
         {
-            return isSubstantialLiquid && !isDead && !isStored;
+            // Un Flydo che sta lavorando no se tocca: se el lo ciapa su un duplicante a metà chore,
+            // el worker resta in Working e el prossimo StartWork lo segnala come errore del gioco.
+            return isSubstantialLiquid && !isDead && !isStored && !isWorking;
         }
 
         internal static bool ShouldAllowDuplicantMove(

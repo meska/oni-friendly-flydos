@@ -18,6 +18,11 @@ namespace OniFriendlyFlydos
         [MyCmpGet]
         private Prioritizable prioritizable = null;
 
+        [MyCmpGet]
+        private StandardWorker worker = null;
+
+        private bool warnedStoredWhileWorking;
+
         [Serialize]
         private bool rescueRequested;
 
@@ -55,11 +60,25 @@ namespace OniFriendlyFlydos
 
             var cell = Grid.PosToCell(gameObject);
             var stored = gameObject.HasTag(GameTags.Stored);
+            var working = worker != null && worker.GetState() != WorkerBase.State.Idle;
+            if (stored && working && !warnedStoredWhileWorking)
+            {
+                // Diagnostica: un Flydo messo in storage con el worker no Idle porta a "state should be idle".
+                warnedStoredWhileWorking = true;
+                UnityEngine.Debug.LogWarning(
+                    "[FriendlyFlydos] Flydo stored while its worker is " + worker.GetState());
+            }
+            else if (!stored)
+            {
+                warnedStoredWhileWorking = false;
+            }
+
             var needsRescue = Grid.IsValidCell(cell)
                 && WaterRescuePolicy.ShouldRequestRescue(
                     Grid.IsSubstantialLiquid(cell),
                     gameObject.HasTag(GameTags.Dead),
-                    stored);
+                    stored,
+                    working);
 
             if (stored)
             {
