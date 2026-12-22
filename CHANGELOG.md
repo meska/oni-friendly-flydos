@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.3
 
 - When a duplicant picks up a Flydo for a water rescue, stop whatever the Flydo was doing (current chore and worker). Before, a Flydo that started an errand after the rescue was requested could keep working while stored and then raise `FetchDrone.<x>.state should be idle but instead it's:Working`.
 
