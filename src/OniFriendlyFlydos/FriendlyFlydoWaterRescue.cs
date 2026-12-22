@@ -23,6 +23,16 @@ namespace OniFriendlyFlydos
 
         private bool warnedStoredWhileWorking;
 
+        private const int OnStoreHash = 856640610;
+
+        private int onStoreSubscription = -1;
+
+        private static readonly System.Action<object, object> OnStoredHandler
+            = delegate(object context, object data)
+            {
+                (context as FriendlyFlydoWaterRescue)?.OnStored();
+            };
+
         [Serialize]
         private bool rescueRequested;
 
@@ -37,6 +47,35 @@ namespace OniFriendlyFlydos
             {
                 prioritizable.onPriorityChanged += OnPriorityChanged;
             }
+
+            onStoreSubscription = Subscribe(OnStoreHash, OnStoredHandler, this);
+        }
+
+        // Un Flydo ciapà da un duplicante no deve restar vivo: se el ga ancora un chore o el worker
+        // no Idle, el prossimo DoPickup/StartWork se trova "Working" e el gioco lancia l'errore.
+        private void OnStored()
+        {
+            var driver = GetComponent<ChoreDriver>();
+            var hadChore = driver != null && driver.HasChore();
+            var workerBusy = worker != null && worker.GetState() != WorkerBase.State.Idle;
+            if (!WaterRescuePolicy.ShouldHaltOnStore(hadChore, workerBusy))
+            {
+                return;
+            }
+
+            UnityEngine.Debug.LogWarning(
+                "[FriendlyFlydos] Flydo picked up while busy (chore=" + hadChore
+                + ", worker=" + (worker != null ? worker.GetState().ToString() : "none")
+                + "); stopping its work.");
+            if (hadChore)
+            {
+                driver.StopChore();
+            }
+
+            if (workerBusy)
+            {
+                worker.StopWork();
+            }
         }
 
         protected override void OnCleanUp()
@@ -45,6 +84,8 @@ namespace OniFriendlyFlydos
             {
                 prioritizable.onPriorityChanged -= OnPriorityChanged;
             }
+
+            Unsubscribe(ref onStoreSubscription);
 
             // Se el Flydo sparisse tra do tick, no lassémo el trasporto orfano in lista.
             CancelAutomaticMove();

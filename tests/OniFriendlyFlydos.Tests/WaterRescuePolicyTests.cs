@@ -25,6 +25,16 @@ public sealed class WaterRescuePolicyTests
 
     [Theory]
     [InlineData(false, false, false)]
+    [InlineData(true, false, true)]
+    [InlineData(false, true, true)]
+    [InlineData(true, true, true)]
+    public void HaltsWorkWhenFlydoIsStoredWhileBusy(bool hasChore, bool workerBusy, bool expected)
+    {
+        Assert.Equal(expected, WaterRescuePolicy.ShouldHaltOnStore(hasChore, workerBusy));
+    }
+
+    [Theory]
+    [InlineData(false, false, false)]
     [InlineData(true, true, false)]
     [InlineData(true, false, true)]
     public void RejectsRescueOutsideLivingUnstoredSubmergedState(

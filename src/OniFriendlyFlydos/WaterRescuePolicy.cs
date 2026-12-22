@@ -31,6 +31,12 @@ namespace OniFriendlyFlydos
             return isSubstantialLiquid && !isDead && !isStored && !isWorking;
         }
 
+        internal static bool ShouldHaltOnStore(bool hasChore, bool workerBusy)
+        {
+            // Un Flydo in storage no deve ver né chore né worker attivi.
+            return hasChore || workerBusy;
+        }
+
         internal static bool ShouldAllowDuplicantMove(
             bool vanillaAllowsMove,
             bool isFlydo,
